@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>最终的敌人 | Final Enemy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        red: {
+                            dark: '#9B0000',
+                            light: '#FF3A3A',
+                            deeper: '#5C0000'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Courier New"', 'monospace'],
+                        body: ['"Helvetica"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-glitch {
+                text-shadow: 2px 2px 0 #4b4343, -1px -1px 0 #fff3f3;
+            }
+            .noise-bg {
+                background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.1'/%3E%3C/svg%3E");
+            }
+        }
+    </style>
+</head>
+<body class="bg-red-600 text-white min-h-screen noise-bg">
+    <!-- 顶部标题 -->
+    <header class="py-6 px-4 border-b border-black/20">
+        <div class="container mx-auto text-center">
+            <h1 class="font-display font-bold text-4xl md:text-6xl mb-2 text-glitch">FINAL ENEMY</h1>
+            <p class="text-xl md:text-2xl font-display">最终的敌人 | 版本 v1.1</p>
+        </div>
+    </header>
+
+
+    <div class="absolute top-4 left-4 z-50 flex gap-3">
+        <!-- 加入我们按钮及弹窗 -->
+        <button id="joinBtn" class="bg-black/70 hover:bg-black text-white px-4 py-2 rounded border border-white/30 transition-colors">
+            <i class="fa fa-users mr-1"></i> 加入我们
+        </button>
+        
+        <!-- 仅显示邮箱的联系按钮 -->
+        <button id="emailBtn" class="bg-black/70 hover:bg-black text-white px-4 py-2 rounded border border-white/30 transition-colors">
+            <i class="fa fa-envelope mr-1"></i> 邮箱联系
+        </button>
+    </div>
+
+    <!-- 加入我们弹窗 -->
+    <div id="joinModal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
+        <div class="bg-red-800 border-2 border-white p-6 rounded-lg max-w-md w-full">
+            <h3 class="text-2xl font-bold mb-4 text-center">加入我们</h3>
+            <p class="mb-4">我们正在寻找对猎奇游戏充满热情的年轻创作者加入团队：</p>
+            <ul class="list-disc pl-5 mb-6 space-y-2">
+                <li>游戏美术设计师</li>
+                <li>画面设计师</li>
+                <li>代码之神</li>
+                <li>测试员</li>
+            </ul>
+            <p class="mb-4">如果你有兴趣，请通过邮箱联系我们，注明你想加入的职位。</p>
+            <button id="closeJoinModal" class="w-full bg-white text-red-800 py-2 rounded font-bold hover:bg-gray-200 transition-colors">
+                关闭
+            </button>
+        </div>
+    </div>
+
+    <!-- 邮箱显示弹窗 -->
+    <div id="emailModal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
+        <div class="bg-red-800 border-2 border-white p-6 rounded-lg max-w-md w-full text-center">
+            <h3 class="text-2xl font-bold mb-4">联系我们</h3>
+            <p class="text-xl mb-6">q11223344qqqqq@163.com</p>
+            <button id="closeEmailModal" class="w-full bg-white text-red-800 py-2 rounded font-bold hover:bg-gray-200 transition-colors">
+                关闭
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 加入我们弹窗控制
+        const joinBtn = document.getElementById('joinBtn');
+        const joinModal = document.getElementById('joinModal');
+        const closeJoinModal = document.getElementById('closeJoinModal');
+        
+        joinBtn.addEventListener('click', () => {
+            joinModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeJoinModal.addEventListener('click', () => {
+            joinModal.style.display = 'none';
+            document.body.style.overflow = '';
+        });
+        
+        // 邮箱弹窗控制
+        const emailBtn = document.getElementById('emailBtn');
+        const emailModal = document.getElementById('emailModal');
+        const closeEmailModal = document.getElementById('closeEmailModal');
+        
+        emailBtn.addEventListener('click', () => {
+            emailModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeEmailModal.addEventListener('click', () => {
+            emailModal.style.display = 'none';
+            document.body.style.overflow = '';
+        });
+        
+        // 点击弹窗外部关闭
+        [joinModal, emailModal].forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+    </script>
+
+
+
+
+    <!-- 主内容 -->
+    <main class="container mx-auto px-4 py-12">
+        <!-- 开发信息 -->
+        <div class="text-center mb-10">
+            <p class="text-lg md:text-xl">由独立游戏制作者 <span class="bg-black px-2 py-1">小帅不及格</span> 打造</p>
+            <p class="text-lg md:text-xl mt-2">Xiaoshuaibujige Studio 巅峰出品</p>
+        </div>
+
+        <!-- 游戏描述 -->
+        <div class="max-w-2xl mx-auto bg-red-deeper/70 p-6 md:p-8 rounded-lg border border-black/30 mb-16">
+            <h2 class="text-2xl md:text-3xl font-bold mb-4 text-center">次时代猎奇卡牌开放世界巨作</h2>
+            <ul class="space-y-4 text-lg">
+                <li class="flex items-start">
+                    <i class="fa fa-star text-yellow-300 mt-1 mr-3"></i>
+                    <span>前所未有的抽象卡牌系统，每张牌都拥有猎奇的要命！</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="fa fa-star text-yellow-300 mt-1 mr-3"></i>
+                    <span>无限生成的猎奇开放世界，每一步探索都颠覆认知！</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="fa fa-star text-yellow-300 mt-1 mr-3"></i>
+                    <span>突破，创新，游戏剧情会根据玩家现实行为改变！</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="fa fa-star text-yellow-300 mt-1 mr-3"></i>
+                    <span>重构游戏美学的猎奇体验，重新定义独立游戏的巅峰！</span>
+                </li>
+            </ul>
+        </div>
+
+
+            <!-- 将下面的链接替换为你的文件实际下载地址 -->
+<a href="E:\FinalEnemy\StandardEdition\FinalEnemy.exe"
+   class="inline-block bg-yellow-400 hover:bg-yellow-300 text-black font-bold text-2xl px-10 py-5 rounded-lg transition-all duration-10 transform hover:scale-105 shadow-xl">
+    <i class="fa fa-download mr-2"></i> 立即下载Final Enemy
+
+</a>
+            <p class="mt-4 text-lg">支持PC | 无需配置 | 即点即玩</p>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="mt-20 py-6 px-4 border-t border-black/20 text-center text-sm opacity-80">
+        <p>© 2025 Xiaoshuaibujige Studio | Final Enemy 最终的敌人 v1.1</p>
+    </footer>
+</body>
+</html>
+    
